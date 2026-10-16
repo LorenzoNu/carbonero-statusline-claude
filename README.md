@@ -65,7 +65,7 @@ Todo está en `statusline.sh`:
   (`*fable*`, `*opus*`...), así que vale para cualquier versión.
 - **Emoji por nivel de contexto:** el bloque `if (( pct >= 80 ))`.
 - **Campeonatos uruguayos:** `uruguayos=54`.
-- **Margen izquierdo:** `padding` en `settings.json` (acá va en 2).
+- **Margen izquierdo:** `padding` en `settings.json` (el instalador lo deja en 0, pegado a la izquierda; subilo si tu pantalla te recorta el borde).
 
 La segunda línea mide 74 columnas. Si la ventana es más angosta, se corta por la
 derecha.

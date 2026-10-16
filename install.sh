@@ -18,7 +18,7 @@ chmod +x ~/.claude/statusline.sh
 
 [[ -f $settings ]] || echo '{}' > "$settings"
 cp "$settings" "$settings.bak-$stamp"
-jq '.statusLine = {"type":"command","command":"~/.claude/statusline.sh","padding":2}' "$settings" > "$settings.tmp" \
+jq '.statusLine = {"type":"command","command":"~/.claude/statusline.sh","padding":0}' "$settings" > "$settings.tmp" \
   && mv "$settings.tmp" "$settings"
 
 # Fuente con el escudo y las copas (caracteres U+100000 en adelante).
