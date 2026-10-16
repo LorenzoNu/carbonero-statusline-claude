@@ -128,7 +128,8 @@ for (( i = 1; i <= uruguayos; i++ )); do
   ligas+=$uruguayo
   (( i % 10 == 0 && i < uruguayos )) && ligas+=' '
 done
-out+="\n🚂${GOLD}${escudo} ${RESET}"
+# 1891: año de fundación, en letras góticas, amarillo de Sonnet, pegado al escudo.
+out+="\n🚂${GOLD}${escudo} ${RESET}${BRANCH_COLOR}$(gothic 1891)${RESET}"
 out+=" ${SILVER}${libertadores}${libertadores}${libertadores}${libertadores}${libertadores}"
 out+=" ${intercontinental}${intercontinental}${intercontinental}"
 out+="  ${ligas}${RESET}"
