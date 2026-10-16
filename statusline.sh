@@ -110,9 +110,8 @@ if [[ $d7 != - ]]; then
 fi
 (( ${#limits[@]} )) && out+=" | ${limits[*]} |"
 
-# Glifos de la fuente "Penarol Icons" (fonts/PenarolIcons.otf, la instala install.sh),
-# generada con fuente/build_font.py. El escudo ocupa 2 celdas,
-# por eso va seguido de un espacio.
+# Glifos de la fuente "Penarol Icons" (fonts/PenarolIcons.otf, la instala install.sh).
+# El escudo ocupa 2 celdas, por eso va seguido de un espacio.
 GOLD='\e[38;2;245;200;0m'
 SILVER='\e[38;2;200;200;210m'
 escudo=$'\U00100000'

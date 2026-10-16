@@ -109,19 +109,7 @@ antialiasing por subpíxeles a esta fuente.
 
 Están dibujados píxel por píxel para **JetBrains Mono 12** a 96 dpi, que da una
 celda de 10×22 px. Con otra fuente o tamaño se siguen viendo, pero pueden quedar
-menos nítidos o recortados arriba y abajo. Para adaptarlos, ajustá `CELL_W`,
-`CELL_H`, `BASE_ROW` y `ADVANCE` al principio de `fuente/build_font.py` y
-regenerá la fuente:
-
-```bash
-uv run --no-project --with fonttools --with pillow python -I fuente/build_font.py
-```
-
-Esto lee `fuente/imagenes/`, sobrescribe `fonts/PenarolIcons.otf` y requiere
-[`uv`](https://docs.astral.sh/uv/) y Noto Sans Math (`sudo apt install
-fonts-noto-core`), de donde salen las letras góticas. Los números salen de
-`fuente/fuentes/UnifrakturCook-Bold.ttf`, que viene en el paquete. Después corré
-`./install.sh` de nuevo.
+menos nítidos o recortados arriba y abajo.
 
 ## Archivos
 
@@ -129,40 +117,23 @@ fonts-noto-core`), de donde salen las letras góticas. Los números salen de
 status-line-manya/
 ├── install.sh / uninstall.sh
 ├── statusline.sh                 la status line
-├── fonts/
-│   ├── PenarolIcons.otf          la fuente que se instala
-│   └── 50-penarol-icons.conf     regla de fontconfig (Linux)
-└── fuente/
-    ├── build_font.py             genera PenarolIcons.otf
-    ├── imagenes/                 imágenes de origen
-    └── fuentes/                  UnifrakturCook (números góticos) y su licencia
+└── fonts/
+    ├── PenarolIcons.otf          la fuente que se instala
+    ├── 50-penarol-icons.conf     regla de fontconfig (Linux)
+    └── OFL.txt                   licencia de las letras y números góticos
 ```
-
-Cómo sale cada ícono:
-
-- **Escudo:** la silueta sale de `penarol-escudo.png`. Las franjas y las
-  estrellas están puestas a mano sobre la grilla, en las proporciones del
-  original.
-- **Libertadores, Intercontinental y Copa del Mundo:** son la silueta de su
-  imagen, reducida a la grilla.
-- **Copa uruguaya:** está dibujada píxel por píxel en `build_font.py`.
-  `uruguay-primera-trofeo.png` queda solo como referencia de las proporciones.
-- **Letras góticas:** son la Fraktur negrita de Noto Sans Math a 18 px, encajada
-  en la celda.
-- **Números góticos:** salen de UnifrakturCook Bold a 18 px, una blackletter en
-  negrita que tiene el mismo peso que las letras. Unicode no tiene números Fraktur.
 
 ## Créditos
 
-- `penarol-escudo.png`, `libertadores-trofeo.png`, `copa-mundial-trofeo.png` y
-  `uruguay-primera-trofeo.png`: [TheSportsDB](https://www.thesportsdb.com).
-- `intercontinental-trofeo.png`: ["Trofeo Copa Intercontinental 1960-2004"](https://commons.wikimedia.org/wiki/File:Trofeo_Copa_Intercontinental_1960-2004.png),
+- Escudo y trofeos (Libertadores, Copa del Mundo, Primera uruguaya): imágenes de
+  [TheSportsDB](https://www.thesportsdb.com).
+- Trofeo Intercontinental: ["Trofeo Copa Intercontinental 1960-2004"](https://commons.wikimedia.org/wiki/File:Trofeo_Copa_Intercontinental_1960-2004.png),
   Wikimedia Commons, CC0.
 - Letras góticas: derivadas de [Noto Sans Math](https://fonts.google.com/noto/specimen/Noto+Sans+Math),
   SIL Open Font License 1.1.
 - Números góticos: derivados de [UnifrakturCook](https://fonts.google.com/specimen/UnifrakturCook)
-  (j. 'mach' wust, Peter Wiegel), SIL Open Font License 1.1. La fuente y su
-  licencia están en `fuente/fuentes/`.
+  (j. 'mach' wust, Peter Wiegel), SIL Open Font License 1.1. La licencia está
+  en `fonts/OFL.txt`.
 
 Los escudos y trofeos son marcas de sus dueños (Peñarol, CONMEBOL, FIFA, AUF). Esto
 es para uso personal entre compañeros, no comercial.
