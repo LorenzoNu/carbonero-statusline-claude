@@ -26,6 +26,9 @@ model=$(jq -r '.model.display_name // "?"' <<<"$input")
 dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
 pct=$(jq -r '.context_window.used_percentage // 0 | round' <<<"$input")
 
+# rate_limits solo viene en planes con límites de uso y después de la primera respuesta.
+read -r h5 h5_reset d7 d7_reset < <(jq -r '(.rate_limits // {}) as $r | [($r.five_hour.used_percentage | if . == null then "-" else round end), ($r.five_hour.resets_at // "-"), ($r.seven_day.used_percentage | if . == null then "-" else round end), ($r.seven_day.resets_at // "-")] | join(" ")' <<<"$input")
+
 branch=$(git --no-optional-locks -C "$dir" branch --show-current 2>/dev/null)
 
 DIM='\e[2m'
@@ -54,10 +57,59 @@ for (( i = 0; i < 10; i++ )); do
 done
 
 # Sin negrita: las letras góticas ya lo son, y la negrita falsa de la terminal las empasta.
+# Mismo amarillo que el de Sonnet para la rama.
+BRANCH_COLOR='\e[38;5;214m'
 out="${model_icon:+$model_icon }${model_color}$(gothic "$model")${RESET} | ${DIM}${dir##*/}${RESET}"
-[[ -n $branch ]] && out+=" | ⎇ ${branch}"
+[[ -n $branch ]] && out+="${BRANCH_COLOR}(⎇ ${branch})${RESET}"
 out+=" | ${color}${bar} ${pct}%${RESET}"
 out+=" ${icon}"
+
+# Límites de uso: 5hs = ventana de 5 horas; Sem = semana. Cada uno muestra el % consumido
+# y el tiempo que falta para el reset. El color de Sem compara lo consumido con el % de la
+# semana que ya pasó: rojo si vas más rápido que el calendario.
+limit_color() {
+  if   (( $1 >= 80 )); then printf '\e[31m'
+  elif (( $1 >= 60 )); then printf '\e[33m'
+  else                      printf '\e[32m'
+  fi
+}
+# Segundos hasta el reset (acepta epoch en segundos o ms); vacío si no hay dato.
+secs_left() {
+  [[ $1 =~ ^[0-9]+$ ]] || return
+  local t=$1
+  (( t > 100000000000 )) && t=$(( t / 1000 ))
+  local n=$(( t - $(printf '%(%s)T' -1) ))
+  (( n < 0 )) && n=0
+  printf '%s' "$n"
+}
+fmt_left() {
+  local n=$1
+  if   (( n >= 86400 )); then printf '%dd%dh' $(( n / 86400 )) $(( n % 86400 / 3600 ))
+  elif (( n >= 3600 ));  then printf '%dh%02dm' $(( n / 3600 )) $(( n % 3600 / 60 ))
+  else                        printf '%dm' $(( n / 60 ))
+  fi
+}
+limits=()
+if [[ $h5 != - ]]; then
+  left=$(secs_left "$h5_reset")
+  limits+=("5hs($(limit_color "$h5")${h5}%${RESET}${left:+${DIM}·$(fmt_left "$left")${RESET}})")
+fi
+if [[ $d7 != - ]]; then
+  left=$(secs_left "$d7_reset")
+  if [[ -n $left ]]; then
+    elapsed=$(( (604800 - left) * 100 / 604800 ))
+    (( elapsed < 0 )) && elapsed=0
+    if   (( d7 <= elapsed ));      then wc='\e[32m'
+    elif (( d7 <= elapsed + 15 )); then wc='\e[33m'
+    else                                wc='\e[31m'
+    fi
+  else
+    wc=$(limit_color "$d7")
+  fi
+  limits+=("Sem(${wc}${d7}%${RESET}${left:+${DIM}·$(fmt_left "$left")${RESET}})")
+fi
+(( ${#limits[@]} )) && out+=" | ${limits[*]} |"
+
 # Glifos de la fuente "Penarol Icons" (fonts/PenarolIcons.otf, la instala install.sh),
 # generada con fuente/build_font.py. El escudo ocupa 2 celdas,
 # por eso va seguido de un espacio.
