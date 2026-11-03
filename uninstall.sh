@@ -5,7 +5,8 @@ settings=~/.claude/settings.json
 
 command -v jq >/dev/null || { echo "Falta jq: sudo apt install jq (o brew install jq)"; exit 1; }
 
-rm -f ~/.claude/statusline.sh
+rm -f ~/.claude/statusline.sh ~/.claude/statusline-match-data.sh
+rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/carbonero-statusline"
 if [[ -f $settings ]]; then
   jq 'del(.statusLine)' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
 fi

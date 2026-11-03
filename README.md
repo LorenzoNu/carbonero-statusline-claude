@@ -4,20 +4,23 @@ Status line para Claude Code, en dos renglones:
 
 1. Emoji y color por modelo, nombre en gótica negrita, directorio, rama de git y
    barra de contexto de 10 bloques con emoji según el nivel.
-2. Peñarol: 🚂, el escudo, 5 Libertadores, 3 Intercontinentales y los 54
+2. Peñarol: el escudo, 5 Libertadores, 3 Intercontinentales y los 54
    campeonatos uruguayos (en grupos de 10). El escudo y las copas son íconos de
-   una fuente a color propia, `fonts/PenarolIcons.otf`.
+   una fuente a color propia, `fonts/PenarolIcons.otf`. A la derecha, el próximo
+   partido y la posición en la Tabla Anual.
 
 ```
 🗡️💀🥀 𝕺𝖕𝖚𝖘 5.5 | mirigi-backend | ⎇ prod3 | ▰▰▰▰▰▰▱▱▱▱ 63% 🙏
-🚂[escudo] [Libertadores ×5] [Intercontinental ×3]  [54 copas del Uruguayo]
+[escudo] [Libertadores ×5] [Intercontinental ×3]  [54 copas del Uruguayo]  │ ⚽ Def. Sporting (V) · dom 08/11 16:30  │ Anual 1º · 65 pts
 ```
 
 Colores de la barra: verde (0–59%), amarillo (60–69%), naranja (70–79%), rojo parpadeante (80%+).
 
 ## Instalar
 
-Requiere `bash`, `jq` y `git`. Cloná el repositorio y, desde su carpeta:
+Requiere `bash` 4.2 o más nuevo, `jq` y `git`. Para el próximo partido y la Tabla
+Anual también `curl`; sin él, la status line anda igual pero sin esos datos.
+Cloná el repositorio y, desde su carpeta:
 
 ```bash
 ./install.sh
@@ -25,7 +28,7 @@ Requiere `bash`, `jq` y `git`. Cloná el repositorio y, desde su carpeta:
 
 Hace todo esto:
 
-- Copia `statusline.sh` a `~/.claude/` y configura `statusLine` en
+- Copia `statusline.sh` y `statusline-match-data.sh` a `~/.claude/` y configura `statusLine` en
   `~/.claude/settings.json` sin tocar el resto del archivo.
 - Antes de tocar nada guarda una copia de respaldo:
   - Tu status line anterior, si tenías otra, queda en
@@ -53,8 +56,8 @@ solo aporta esos caracteres.
 ./uninstall.sh
 ```
 
-Saca la status line, la entrada `statusLine` de `settings.json`, la fuente y la
-regla de fontconfig. Los respaldos `.bak-<fecha>` no se tocan; el script te dice
+Saca la status line, el script de partidos y su caché, la entrada `statusLine` de
+`settings.json`, la fuente y la regla de fontconfig. Los respaldos `.bak-<fecha>` no se tocan; el script te dice
 cuál es el último por si querés volver a tu status line anterior.
 
 ## Personalizar
@@ -67,7 +70,8 @@ Todo está en `statusline.sh`:
 - **Campeonatos uruguayos:** `uruguayos=54`.
 - **Margen izquierdo:** `padding` en `settings.json` (el instalador lo deja en 0, pegado a la izquierda; subilo si tu pantalla te recorta el borde).
 
-La segunda línea mide 74 columnas. Si la ventana es más angosta, se corta por la
+La segunda línea mide unas 73 columnas sin los datos del partido, y unas 135 con
+ellos. Si la ventana es más angosta, se corta por la
 derecha.
 
 El nombre del modelo y su versión van en letras y números góticos que también
@@ -81,6 +85,41 @@ Así no se montan unos sobre otros. `gothic()` convierte carácter por carácter
 cualquier nombre que mande Claude Code ("Opus 6", "Sonnet 10.25"...), así que no
 hay que tocar nada cuando salgan versiones nuevas. Para volver al texto normal,
 cambiá `$(gothic "$model")` por `${model}`.
+
+## Próximo partido y Tabla Anual
+
+Al final de la segunda línea:
+
+- **Próximo partido:** rival, `(L)` si Peñarol es local o `(V)` si es visitante, y día
+  y hora en la zona horaria de tu computadora. Si todavía no hay horario, dice
+  "a confirmar". Desaparece tres horas después de empezado el partido.
+- **Tabla Anual:** posición y puntos de Peñarol.
+
+Cómo se consiguen:
+
+- `statusline.sh` nunca espera a la red: solo lee la caché en
+  `~/.cache/carbonero-statusline/match.json`.
+- Cuando arranca una sesión nueva de Claude Code, o si la caché tiene más de 6
+  horas, lanza `statusline-match-data.sh` en segundo plano. Los datos aparecen en el
+  siguiente refresco, a los pocos segundos.
+- Si no hay conexión o una fuente falla, se siguen mostrando los datos anteriores.
+  El partido se oculta si el dato tiene más de una semana, y la tabla si tiene más
+  de tres días.
+
+Fuentes:
+
+- [ESPN](https://www.espn.com.uy/futbol/): el próximo partido en cualquier
+  competencia, y las tablas del Apertura, el Intermedio y el Clausura, que sumadas
+  dan la Anual. Los puntos ya descuentan las quitas de la AUF. Es la API que usa la
+  web de ESPN, no una pública documentada, y puede cambiar sin aviso.
+- [AUF](https://www.auf.org.uy/liga-auf-uruguaya/): si ESPN todavía no tiene el
+  próximo partido, se toma del fixture de la Liga AUF. Ahí el rival aparece antes de
+  que se fije el horario.
+
+No se usa la tabla Anual de la AUF porque a veces queda atrasada varios días.
+Tampoco [1891.uy](https://1891.uy), porque solo tiene partidos ya jugados.
+
+Para sacar estos datos, borrá `~/.claude/statusline-match-data.sh`.
 
 ## Íconos
 
@@ -117,6 +156,7 @@ menos nítidos o recortados arriba y abajo.
 status-line-manya/
 ├── install.sh / uninstall.sh
 ├── statusline.sh                 la status line
+├── statusline-match-data.sh      baja el próximo partido y la Tabla Anual
 └── fonts/
     ├── PenarolIcons.otf          la fuente que se instala
     ├── 50-penarol-icons.conf     regla de fontconfig (Linux)

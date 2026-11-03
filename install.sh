@@ -15,6 +15,10 @@ if [[ -f ~/.claude/statusline.sh ]] && ! cmp -s "$here/statusline.sh" ~/.claude/
 fi
 cp "$here/statusline.sh" ~/.claude/statusline.sh
 chmod +x ~/.claude/statusline.sh
+# Próximo partido y Tabla Anual. Sin curl la status line anda igual, pero sin esos datos.
+cp "$here/statusline-match-data.sh" ~/.claude/statusline-match-data.sh
+chmod +x ~/.claude/statusline-match-data.sh
+command -v curl >/dev/null || echo "Aviso: falta curl, así que no se van a ver el próximo partido ni la Tabla Anual."
 
 [[ -f $settings ]] || echo '{}' > "$settings"
 cp "$settings" "$settings.bak-$stamp"
