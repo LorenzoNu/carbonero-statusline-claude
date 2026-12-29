@@ -119,9 +119,9 @@ libertadores=$'\U00100001'
 intercontinental=$'\U00100002'
 uruguayo=$'\U00100005'  # versión de 1 celda
 
-# Segunda línea: todo lo de Peñarol. Los 54 campeonatos uruguayos van en grupos
+# Segunda línea: todo lo de Peñarol. Los 55 campeonatos uruguayos van en grupos
 # de 10 para poder contarlos.
-uruguayos=54
+uruguayos=55
 ligas=''
 for (( i = 1; i <= uruguayos; i++ )); do
   ligas+=$uruguayo

@@ -4,14 +4,14 @@ Status line para Claude Code, en dos renglones:
 
 1. Emoji y color por modelo, nombre en gótica negrita, directorio, rama de git y
    barra de contexto de 10 bloques con emoji según el nivel.
-2. Peñarol: el escudo, 5 Libertadores, 3 Intercontinentales y los 54
+2. Peñarol: el escudo, 5 Libertadores, 3 Intercontinentales y los 55
    campeonatos uruguayos (en grupos de 10). El escudo y las copas son íconos de
    una fuente a color propia, `fonts/PenarolIcons.otf`. A la derecha, el próximo
    partido y la posición en la Tabla Anual.
 
 ```
 🗡️💀🥀 𝕺𝖕𝖚𝖘 5.5 | mirigi-backend | ⎇ prod3 | ▰▰▰▰▰▰▱▱▱▱ 63% 🙏
-[escudo] [Libertadores ×5] [Intercontinental ×3]  [54 copas del Uruguayo]  │ ⚽ Def. Sporting (V) · dom 08/11 16:30  │ Anual 1º · 65 pts
+[escudo] [Libertadores ×5] [Intercontinental ×3]  [55 copas del Uruguayo]  │ ⚽ Def. Sporting (V) · dom 08/11 16:30  │ Anual 1º · 65 pts
 ```
 
 Colores de la barra: verde (0–59%), amarillo (60–69%), naranja (70–79%), rojo parpadeante (80%+).
@@ -67,10 +67,10 @@ Todo está en `statusline.sh`:
 - **Emoji y color por modelo:** el bloque `case ${model,,} in`. Matchea por nombre
   (`*fable*`, `*opus*`...), así que vale para cualquier versión.
 - **Emoji por nivel de contexto:** el bloque `if (( pct >= 80 ))`.
-- **Campeonatos uruguayos:** `uruguayos=54`.
+- **Campeonatos uruguayos:** `uruguayos=55`.
 - **Margen izquierdo:** `padding` en `settings.json` (el instalador lo deja en 0, pegado a la izquierda; subilo si tu pantalla te recorta el borde).
 
-La segunda línea mide unas 73 columnas sin los datos del partido, y unas 135 con
+La segunda línea mide unas 74 columnas sin los datos del partido, y unas 135 con
 ellos. Si la ventana es más angosta, se corta por la
 derecha.
 
