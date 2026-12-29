@@ -138,7 +138,9 @@ Para sacar estos datos, borrá `~/.claude/statusline-match-data.sh`.
 Es una fuente **a color** (COLR/CPAL, como las de emojis):
 
 - El escudo es negro con franjas y estrellas doradas.
-- Las copas son plateadas y la uruguaya tiene la base de madera.
+- Las copas están dibujadas a mano, píxel por píxel, con luces y sombras: la
+  Libertadores y la uruguaya plateadas con base de madera, la Intercontinental con la
+  pelota dorada y la base negra, y la del Mundo dorada con las franjas verdes.
 
 Como la terminal dibuja los glifos a color como imágenes, no les afecta el
 antialiasing por subpíxeles y no salen bordes rojos y verdes. Si una terminal no
